@@ -1,5 +1,5 @@
 <?php
-
+use App\Jobs\InventoryAuditJob;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 

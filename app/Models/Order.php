@@ -13,4 +13,9 @@ class Order extends Model
     {
         return $this->hasMany(OrderItem::class);
     }
+    // الطلب يمتلك فاتورة واحدة فقط
+public function invoice()
+{
+    return $this->hasOne(Invoice::class);
+}
 }   

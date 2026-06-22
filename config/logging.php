@@ -16,6 +16,7 @@ return [
     | messages to your logs. The value provided here should match one of
     | the channels present in the list of "channels" configured below.
     |
+    |
     */
 
     'default' => env('LOG_CHANNEL', 'stack'),
@@ -89,7 +90,7 @@ return [
             'handler_with' => [
                 'host' => env('PAPERTRAIL_URL'),
                 'port' => env('PAPERTRAIL_PORT'),
-                'connectionString' => 'tls://'.env('PAPERTRAIL_URL').':'.env('PAPERTRAIL_PORT'),
+                'connectionString' => 'tls://' . env('PAPERTRAIL_URL') . ':' . env('PAPERTRAIL_PORT'),
             ],
             'processors' => [PsrLogMessageProcessor::class],
         ],
@@ -125,6 +126,25 @@ return [
 
         'emergency' => [
             'path' => storage_path('logs/laravel.log'),
+        ],
+
+    
+        'checkout_stock' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/checkout_stock.log'),
+            'level' => 'info',
+        ],
+
+        'inventory_audit' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/inventory_audit.log'),
+            'level' => 'info',
+        ],
+
+        'invoices_queue' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/invoices_queue.log'),
+            'level' => 'info',
         ],
 
     ],
